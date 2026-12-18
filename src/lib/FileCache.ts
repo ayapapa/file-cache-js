@@ -120,6 +120,7 @@ export interface Config {
 type Data = {
   value: unknown,
   expiresAt: number,
+  version: string,
 }
 
 /**
@@ -157,13 +158,9 @@ export class FileCache {
     _debug:             false,
   }
 
-  /**
-   * Static methods.
-   */
-  public static getDefaultConf(): Config {
-    return { ...FileCache.#defaultConfig };
-  }
-  
+  /** @internal */
+  static #version: string = '0.1.0';
+
   /**
    * @internal
    * Current configurations.
@@ -182,6 +179,14 @@ export class FileCache {
    */
   #purging = false;
 
+  /**
+   * Static methods.
+   * @returns Default configuration.
+   */
+  public static get defaultConf(): Config {
+    return { ...FileCache.#defaultConfig };
+  }
+  
   /**
    * @internal
    * Get logger
@@ -231,8 +236,8 @@ export class FileCache {
   /**
    * Get all `cache key`s and their corresponding `cache value`s. 
    * Expired cache entries are listed with a value of `undefined`.
-   * @param options Options. <br>
-   * - throwIfInvalid: `boolean` — If `true`, an error is thrown when an invalid cache file is encountered. 
+   * @param options Options.
+   * @param options.throwIfInvalid  If `true`, an error is thrown when an invalid cache file is encountered. 
    * Note that the determination of whether a `cache file` is invalid depends on the `removeInvalid` and 
    * `invalidTtlMs` settings defined in the `Config` object at the time of construction. (See also `Config`.)
    * @returns A promise that resolves to the retrieved `cache key`s and `cache value`s (in the format { `cache key`: `cache value` }).
@@ -278,7 +283,12 @@ export class FileCache {
     return {...this.#currentConfig };
   }
 
-  public has(key: string) {
+  /** 
+   * Check for the existence of a cache entry corresponding to `key`.
+   * @param key Cache key.
+   * @returns `true` if the cache exists. 
+   */
+  public has(key: string): boolean {
     REQUIRE(typeof key === 'string' && key.length > 0, "Invalid `cache key`.", 
       FileCacheError, null, { code: 'ERR_INVALID_PARAM', key });
     return fs.existsSync(this.#getFilePath(key));
@@ -287,8 +297,8 @@ export class FileCache {
   /**
    * Perform a mass removal of the cash. 
    * @param options Options.
-   * - force: `boolean` — If `true`, remove all cache files, including those identified as invalid. 
-   * - throwIfInvalid: 
+   * @param options.force If `true`, remove all cache files, including those identified as invalid. 
+   * @param options.throwIfInvalid If `true`, an error is thrown when invalid cache is detected.
    * Note that the determination of whether a cache file is "invalid" depends on the `removeInvalid` and `invalidTtlMs` settings in the `Config` object provided at instantiation. (See also `Config`.)
    * @returns An object containing the keys that failed to be deleted and the reasons for the failure; returns `undefined` if no deletions failed.
    * @throws  {@link InvalidCache}    If cache contents is not valid Json or, has not mandatory propaties. 
@@ -347,7 +357,7 @@ export class FileCache {
    * and `invalidTtlMs` settings, resulting in either a return value of `undefined` or an error.
    * @param key `cache key`
    * @param options Options.
-   * - force: boolean If `true`, the `cache file` will be removed, even if it contains invalid data.
+   * @param options.force If `true`, the `cache file` will be removed, even if it contains invalid data.
    * @throws  {@link InvalidCache}    If cache contents is not valid Json or, has not mandatory propaties. 
    * @throws  {@link FileCacheError}  If invalid `cache key', file IO error, or lock error.
    */
@@ -370,7 +380,7 @@ export class FileCache {
    * If you wish to cache these values, please convert them into a format 
    * that can be serialized to JSON before the caching process.
    * @param options Options.
-   * - ttlMs: `number` type. Takes precedence over the configuration passed to the constructor. 
+   * @param options.ttlMs  Takes precedence over the configuration passed to the constructor. 
    * If a value of `0` or less is specified, there is no expiration.
    * @throws  {@link FileCacheError}  If invalid `cache key', file IO error, or lock error.
    */
@@ -385,7 +395,7 @@ export class FileCache {
    * File IO with retry.
    * @param callback  File IO callback.
    * @param msg       Error message.
-   * @returns 
+   * @returns A promise that resolves to the return value of the callback.
    */
   async #access<T>(key: string | null, callback: () => T, msg: string): Promise<T> {
     let retries = this.#currentConfig.retriesOnIoErr;
@@ -411,7 +421,8 @@ export class FileCache {
   /**
    * @internal
    * Add a key to the Key Manager.
-   * @param key 
+   * @param key Cache key.
+   * @returns Promise<void>.
    */
   async #addKey(key: string): Promise<void> {
     await this.#execute(this.#keyForKeyManagement, async () => {
@@ -425,9 +436,9 @@ export class FileCache {
    * @internal
    * Get data from `cache file`, and check its validity.
    * @param key 
-   * @returns 
+   * @returns An object which has following properties:  
    * - result:  'expired' means 'valid but expired', 
-   * 'invalid' means it has no mandatory data, and 'none' means it's not found.
+   *   'invalid' means it has no mandatory data, and 'none' means it's not found.
    * - data:    An object obtained by parsing the content. It's defined only if result is 'valid'.
    */
   async #check(key: string): Promise<{ result: 'valid' | 'expired' | 'invalid' | 'none', data?: Data, cause?: unknown }> {
@@ -457,7 +468,7 @@ export class FileCache {
    * Execute cache operation.  
    * @param  key `cache key`
    * @param  operation  Cache operation.
-   * @return A promise that resolves to the return value of a cache operation.
+   * @returns A promise that resolves to the return value of a cache operation.
    * @throws  {@link FileCacheError}  If invalid `cache key', file IO error, or lock error.
    */ 
   async #execute<T>(key: string, operation: () => PromiseLike<T>, options?: {
@@ -489,10 +500,7 @@ export class FileCache {
     return await operation();
   }
 
-  /**
-   * Processing for all keys.
-   @param action The process to be executed.
-   */
+  /** @internal Processing for all keys. */
   async #forAllKeys(action: (key: string) => Promise<void>): Promise<void> {
     const keys = await this.#getAllKeys();
     for (const key of keys) {
@@ -508,7 +516,7 @@ export class FileCache {
    * - lock: boolean      If `true`, mutual exclusion is enabled. By default, 
    *   it follows the `Config` specified at the time of construction.
    * - keyManage: boolean If `true`, update key management. The default is `true`.
-   * @return The `cache value`, and the reason why it is that particular value.
+   * @returns The `cache value`, and the reason why it is that particular value.
    * @throws {@link FileCacheError} If invalid param, invalid data, or IO error.
    */
   async #get<T = unknown>(key: string, options?: { lock?: boolean, keyManage?: boolean })
@@ -615,7 +623,10 @@ export class FileCache {
     catch (err) {
       throw new InvalidCache(null, { key, cause: err });
     }
-    if (cached.expiresAt === undefined) {
+    if (cached.version === undefined && 'expiration' in cached) {
+      cached.expiresAt = cached.expiration as number;
+    }
+    if (cached.expiresAt === undefined || typeof cached.expiresAt !== 'number') {
       throw new InvalidCache(null, { key, cause: 'No `expiresAt`' } );
     }
     return cached;
@@ -751,7 +762,7 @@ export class FileCache {
         const tmp = this.#getFilePath(key) + '.tmp';
         const ttlMs = options?.ttlMs ?? this.#currentConfig.ttlMs;
         const expiresAt = options?.expiresAt ?? (ttlMs > 0 ? Date.now() + ttlMs : 0);
-        fs.writeFileSync(tmp, JSON.stringify({ value, expiresAt }, null, "  "));
+        fs.writeFileSync(tmp, JSON.stringify({ value, expiresAt, version: FileCache.#version }, null, "  "));
         fs.renameSync(tmp, path);
       },
       "Failed to write `cache file`."
@@ -786,6 +797,9 @@ export class FileCacheError extends Error {
    * Constructor.
    * @param msg   Error message.
    * @param param Parameters.
+   * @param param.code  Error code.
+   * @param param.cause Cause of the error. Typically, an error instance.
+   * @param param.key Cache key..
    */
   constructor(msg: string, param?: { code: ErrorCode, cause?: unknown, key?: string }) { 
     super(msg);
@@ -804,6 +818,8 @@ export class InvalidCache extends FileCacheError {
    * Constructor.
    * @param msg   Error message. If null, use a default message("Found an invalid `cache file`.").
    * @param param Parameters.
+   * @param param.cause Cause of the error. Typically, an error instance.
+   * @param param.key Cache key..
    */
   constructor(msg: string | null = InvalidCache.#defaultMsg, param?: { cause?: unknown, key?: string } ) { 
     msg = msg || InvalidCache.#defaultMsg;

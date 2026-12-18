@@ -1,6 +1,6 @@
 {
   "name": "@ayapapa-npm/file-cache-js",
-  "version": "0.1.0-alpha.05",
+  "version": "0.1.0-alpha.06",
   "keywords": [
     "node",
     "javascript",
@@ -58,6 +58,7 @@
     "@vitest/ui": "^5.0.3",
     "esbuild": "^0.28.2",
     "eslint": "^10.11.0",
+    "eslint-plugin-jsdoc": "^65.8.6",
     "tsup": "^9.0.0",
     "typedoc": "^0.28.20",
     "typedoc-plugin-markdown": "^4.13.0",

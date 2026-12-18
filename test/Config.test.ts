@@ -33,7 +33,7 @@ describe('FileCache', () => {
       logger:             DefaultLogger
     });
 
-    expect(cache.getConfig()).toMatchObject(FileCache.getDefaultConf());
+    expect(cache.getConfig()).toMatchObject(FileCache.defaultConf);
   });
 
   it("Min setting.", () => {
@@ -58,13 +58,11 @@ describe('FileCache', () => {
   });
 
   /**
+   * @internal
    * Invalid configuration test.
-   * @param name 
-   * @param value 
-   * @param code 
    */
   function testInvalidConf(name: string, value: unknown, code = 'EINVAL'/*exptected?: unknown*/) {
-    const defaultConf = FileCache.getDefaultConf() as Record<string, unknown>;
+    const defaultConf = FileCache.defaultConf as Record<string, unknown>;
     const conf: Record<string, unknown> = {};
     conf[name] = value;
     if (value == null) expect.assertions(1);

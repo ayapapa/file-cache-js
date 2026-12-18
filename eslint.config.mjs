@@ -1,6 +1,7 @@
 import { defineConfig } from 'eslint/config';
 import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
+import jsdoc from "eslint-plugin-jsdoc";
 
 export default defineConfig(
 	{
@@ -12,7 +13,7 @@ export default defineConfig(
 	},
 
 	{
-		files: ['**/*.ts', 'src/lib/*.ts'],
+		files: ['src/*.ts', 'src/lib/*.ts'],
 		extends: [
 			js.configs.recommended,
 			...tseslint.configs.recommended,
@@ -28,54 +29,62 @@ export default defineConfig(
 
 		plugins: {
 			'@typescript-eslint': tseslint.plugin,
+			jsdoc,
 		},
 
+    settings: {
+      jsdoc: {
+        mode: "typescript",
+        ignoreInternal: true,
+      },
+    },
+		
 		rules: {
 			'prefer-const': 'error',
 
-		/**
-		 * [Standard Setting 1] Relaxed checks for unused variables
-		 * Disables checks for function arguments entirely or allows arguments starting with an underscore (_). 
-		 * This prevents linting errors for labels in type definitions or unused arguments required to maintain interface compatibility. 
-		 */
-		"@typescript-eslint/no-unused-vars": [
-			"error",
-			{
-				"vars": "all",
-				"args": "none",              // Do not error on unused arguments (most stress-free)
-				"ignoreRestSiblings": true,  // Allow ignoring rest elements in destructuring assignments
-				"caughtErrors": "none"       // Do not error if 'e' in catch(e) is unused        
-			}
-		],
+			/**
+			 * [Standard Setting 1] Relaxed checks for unused variables
+			 * Disables checks for function arguments entirely or allows arguments starting with an underscore (_). 
+			 * This prevents linting errors for labels in type definitions or unused arguments required to maintain interface compatibility. 
+			 */
+			"@typescript-eslint/no-unused-vars": [
+				"error",
+				{
+					"vars": "all",
+					"args": "none",              // Do not error on unused arguments (most stress-free)
+					"ignoreRestSiblings": true,  // Allow ignoring rest elements in destructuring assignments
+					"caughtErrors": "none"       // Do not error if 'e' in catch(e) is unused        
+				}
+			],
 
-		"@typescript-eslint/no-explicit-any": [
-			"error",
-			{
-				// Configuration that specifically allows the use of 'any' only for argument array spreading (...args: any[])
-				"ignoreRestArgs": true 
-			}
-		],
+			"@typescript-eslint/no-explicit-any": [
+				"error",
+				{
+					// Configuration that specifically allows the use of 'any' only for argument array spreading (...args: any[])
+					"ignoreRestArgs": true 
+				}
+			],
 
-		/**
-		 * [Standard Configuration 2] Adjusting rules that often conflict with type definitions (as needed)
-		 * Configure the whitespace check (`no-irregular-whitespace`) to allow full-width spaces within comments.
-		*/
-		"no-irregular-whitespace": [
-			"error",
-			{
-				"skipComments": true,  // Ignore special whitespace within comments
-				"skipTemplates": true, // Ignore contents of template literals
-				"skipRegExps": true    // Ignore contents of regular expressions
-			}
-		],
+			/**
+			 * [Standard Configuration 2] Adjusting rules that often conflict with type definitions (as needed)
+			 * Configure the whitespace check (`no-irregular-whitespace`) to allow full-width spaces within comments.
+			*/
+			"no-irregular-whitespace": [
+				"error",
+				{
+					"skipComments": true,  // Ignore special whitespace within comments
+					"skipTemplates": true, // Ignore contents of template literals
+					"skipRegExps": true    // Ignore contents of regular expressions
+				}
+			],
 
-		// Allow short-circuit evaluation like `condition && doSomething()`
-		'@typescript-eslint/no-unused-expressions': [
-			'error',
-			{
-				allowShortCircuit: true,
-			},
-		],
+			// Allow short-circuit evaluation like `condition && doSomething()`
+			'@typescript-eslint/no-unused-expressions': [
+				'error',
+				{
+					allowShortCircuit: true,
+				},
+			],
 
 			// Don't leave Promises unhandled.
 			'@typescript-eslint/no-floating-promises': 'error',
@@ -87,6 +96,27 @@ export default defineConfig(
 			'@typescript-eslint/promise-function-async': 'error',
 			//Do not await non-Promise values.
 			'@typescript-eslint/await-thenable': 'error',
+
+			// JSDoc
+      "jsdoc/require-jsdoc": [
+        "warn",
+        {
+          publicOnly: true,
+          require: {
+            FunctionDeclaration: true,
+            ClassDeclaration: true,
+            MethodDefinition: true,
+          },
+        },
+      ],
+
+      "jsdoc/check-tag-names": "error",
+      "jsdoc/check-param-names": "error",
+      "jsdoc/check-types": "error",
+			"jsdoc/require-param": "error",
+			"jsdoc/require-returns": "error",
+      "jsdoc/require-param-description": "warn",
+      "jsdoc/require-returns-description": "warn",
 		},
 	},
 );

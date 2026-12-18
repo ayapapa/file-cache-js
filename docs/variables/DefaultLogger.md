@@ -8,7 +8,7 @@
 
 > `const` **DefaultLogger**: `Required`\<[`LogProvider`](../type-aliases/LogProvider.md)\> & `object`
 
-Defined in: [src/lib/DefaultLogger.ts:14](https://github.com/ayapapa/file-cache-js/blob/bc4b4d41a1bd58a211da9bc4ce76a4a3b40c9021/src/lib/DefaultLogger.ts#L14)
+Defined in: [src/lib/DefaultLogger.ts:14](https://github.com/ayapapa/file-cache-js/blob/a633827b6cfd26cfc40c086fec1d5ba625f673fd/src/lib/DefaultLogger.ts#L14)
 
 Default logger.
 

@@ -6,7 +6,7 @@
 
 # Class: FileCacheError
 
-Defined in: [src/lib/FileCache.ts:780](https://github.com/ayapapa/file-cache-js/blob/bc4b4d41a1bd58a211da9bc4ce76a4a3b40c9021/src/lib/FileCache.ts#L780)
+Defined in: [src/lib/FileCache.ts:791](https://github.com/ayapapa/file-cache-js/blob/a633827b6cfd26cfc40c086fec1d5ba625f673fd/src/lib/FileCache.ts#L791)
 
 File cache error.
 
@@ -24,7 +24,7 @@ File cache error.
 
 > **new FileCacheError**(`msg`, `param?`): `FileCacheError`
 
-Defined in: [src/lib/FileCache.ts:790](https://github.com/ayapapa/file-cache-js/blob/bc4b4d41a1bd58a211da9bc4ce76a4a3b40c9021/src/lib/FileCache.ts#L790)
+Defined in: [src/lib/FileCache.ts:804](https://github.com/ayapapa/file-cache-js/blob/a633827b6cfd26cfc40c086fec1d5ba625f673fd/src/lib/FileCache.ts#L804)
 
 Constructor.
 
@@ -44,13 +44,19 @@ Parameters.
 
 `unknown`
 
+Cause of the error. Typically, an error instance.
+
 ###### code
 
 [`ErrorCode`](../type-aliases/ErrorCode.md)
 
+Error code.
+
 ###### key?
 
 `string`
+
+Cache key..
 
 #### Returns
 
@@ -66,7 +72,7 @@ Parameters.
 
 > `readonly` `optional` **cause?**: `unknown`
 
-Defined in: [src/lib/FileCache.ts:781](https://github.com/ayapapa/file-cache-js/blob/bc4b4d41a1bd58a211da9bc4ce76a4a3b40c9021/src/lib/FileCache.ts#L781)
+Defined in: [src/lib/FileCache.ts:792](https://github.com/ayapapa/file-cache-js/blob/a633827b6cfd26cfc40c086fec1d5ba625f673fd/src/lib/FileCache.ts#L792)
 
 #### Overrides
 
@@ -78,7 +84,7 @@ Defined in: [src/lib/FileCache.ts:781](https://github.com/ayapapa/file-cache-js/
 
 > `readonly` **code**: [`ErrorCode`](../type-aliases/ErrorCode.md) = `'ERR_FILECACHE'`
 
-Defined in: [src/lib/FileCache.ts:782](https://github.com/ayapapa/file-cache-js/blob/bc4b4d41a1bd58a211da9bc4ce76a4a3b40c9021/src/lib/FileCache.ts#L782)
+Defined in: [src/lib/FileCache.ts:793](https://github.com/ayapapa/file-cache-js/blob/a633827b6cfd26cfc40c086fec1d5ba625f673fd/src/lib/FileCache.ts#L793)
 
 ***
 
@@ -86,7 +92,7 @@ Defined in: [src/lib/FileCache.ts:782](https://github.com/ayapapa/file-cache-js/
 
 > `readonly` `optional` **key?**: `string`
 
-Defined in: [src/lib/FileCache.ts:783](https://github.com/ayapapa/file-cache-js/blob/bc4b4d41a1bd58a211da9bc4ce76a4a3b40c9021/src/lib/FileCache.ts#L783)
+Defined in: [src/lib/FileCache.ts:794](https://github.com/ayapapa/file-cache-js/blob/a633827b6cfd26cfc40c086fec1d5ba625f673fd/src/lib/FileCache.ts#L794)
 
 ***
 

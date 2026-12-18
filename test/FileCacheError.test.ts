@@ -21,7 +21,7 @@ type successCallback =
 
 describe('FileCache', () => {
 
-  /** Create a cache file with the specified content and perform a test. */
+  /** @internal Create a cache file with the specified content and perform a test. */
   async function testInvalid(
     key: string, 
     data: Record<string, unknown> | string, 
