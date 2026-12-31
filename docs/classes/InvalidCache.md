@@ -6,7 +6,7 @@
 
 # Class: InvalidCache
 
-Defined in: [src/lib/FileCache.ts:815](https://github.com/ayapapa/file-cache-js/blob/a633827b6cfd26cfc40c086fec1d5ba625f673fd/src/lib/FileCache.ts#L815)
+Defined in: [src/lib/FileCache.ts:820](https://github.com/ayapapa/file-cache-js/blob/afe3d9a08ab47a09aa08c9d5efdf0744af5ddc5d/src/lib/FileCache.ts#L820)
 
 Invalid cache error.
 
@@ -20,7 +20,7 @@ Invalid cache error.
 
 > **new InvalidCache**(`msg?`, `param?`): `InvalidCache`
 
-Defined in: [src/lib/FileCache.ts:824](https://github.com/ayapapa/file-cache-js/blob/a633827b6cfd26cfc40c086fec1d5ba625f673fd/src/lib/FileCache.ts#L824)
+Defined in: [src/lib/FileCache.ts:829](https://github.com/ayapapa/file-cache-js/blob/afe3d9a08ab47a09aa08c9d5efdf0744af5ddc5d/src/lib/FileCache.ts#L829)
 
 Constructor.
 
@@ -62,7 +62,7 @@ Cache key..
 
 > `readonly` `optional` **cause?**: `unknown`
 
-Defined in: [src/lib/FileCache.ts:792](https://github.com/ayapapa/file-cache-js/blob/a633827b6cfd26cfc40c086fec1d5ba625f673fd/src/lib/FileCache.ts#L792)
+Defined in: [src/lib/FileCache.ts:797](https://github.com/ayapapa/file-cache-js/blob/afe3d9a08ab47a09aa08c9d5efdf0744af5ddc5d/src/lib/FileCache.ts#L797)
 
 #### Inherited from
 
@@ -74,7 +74,7 @@ Defined in: [src/lib/FileCache.ts:792](https://github.com/ayapapa/file-cache-js/
 
 > `readonly` **code**: [`ErrorCode`](../type-aliases/ErrorCode.md) = `'ERR_FILECACHE'`
 
-Defined in: [src/lib/FileCache.ts:793](https://github.com/ayapapa/file-cache-js/blob/a633827b6cfd26cfc40c086fec1d5ba625f673fd/src/lib/FileCache.ts#L793)
+Defined in: [src/lib/FileCache.ts:798](https://github.com/ayapapa/file-cache-js/blob/afe3d9a08ab47a09aa08c9d5efdf0744af5ddc5d/src/lib/FileCache.ts#L798)
 
 #### Inherited from
 
@@ -86,7 +86,7 @@ Defined in: [src/lib/FileCache.ts:793](https://github.com/ayapapa/file-cache-js/
 
 > `readonly` `optional` **key?**: `string`
 
-Defined in: [src/lib/FileCache.ts:794](https://github.com/ayapapa/file-cache-js/blob/a633827b6cfd26cfc40c086fec1d5ba625f673fd/src/lib/FileCache.ts#L794)
+Defined in: [src/lib/FileCache.ts:799](https://github.com/ayapapa/file-cache-js/blob/afe3d9a08ab47a09aa08c9d5efdf0744af5ddc5d/src/lib/FileCache.ts#L799)
 
 #### Inherited from
 

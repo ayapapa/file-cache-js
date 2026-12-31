@@ -6,7 +6,7 @@
 
 # Class: FileCache
 
-Defined in: [src/lib/FileCache.ts:140](https://github.com/ayapapa/file-cache-js/blob/a633827b6cfd26cfc40c086fec1d5ba625f673fd/src/lib/FileCache.ts#L140)
+Defined in: [src/lib/FileCache.ts:140](https://github.com/ayapapa/file-cache-js/blob/afe3d9a08ab47a09aa08c9d5efdf0744af5ddc5d/src/lib/FileCache.ts#L140)
 
 A cache service class that uses files. 
 
@@ -27,7 +27,7 @@ and removing double quotation marks.
 
 > **new FileCache**(`config?`): `FileCache`
 
-Defined in: [src/lib/FileCache.ts:204](https://github.com/ayapapa/file-cache-js/blob/a633827b6cfd26cfc40c086fec1d5ba625f673fd/src/lib/FileCache.ts#L204)
+Defined in: [src/lib/FileCache.ts:204](https://github.com/ayapapa/file-cache-js/blob/afe3d9a08ab47a09aa08c9d5efdf0744af5ddc5d/src/lib/FileCache.ts#L204)
 
 Constructor.
 
@@ -53,7 +53,7 @@ If a null-like value (null or undefined) is provided, it is treated as if the va
 
 > **get** `static` **defaultConf**(): [`Config`](../interfaces/Config.md)
 
-Defined in: [src/lib/FileCache.ts:186](https://github.com/ayapapa/file-cache-js/blob/a633827b6cfd26cfc40c086fec1d5ba625f673fd/src/lib/FileCache.ts#L186)
+Defined in: [src/lib/FileCache.ts:186](https://github.com/ayapapa/file-cache-js/blob/afe3d9a08ab47a09aa08c9d5efdf0744af5ddc5d/src/lib/FileCache.ts#L186)
 
 Static methods.
 
@@ -69,7 +69,7 @@ Default configuration.
 
 > **get**\<`T`\>(`key`): `Promise`\<`T` \| `undefined`\>
 
-Defined in: [src/lib/FileCache.ts:231](https://github.com/ayapapa/file-cache-js/blob/a633827b6cfd26cfc40c086fec1d5ba625f673fd/src/lib/FileCache.ts#L231)
+Defined in: [src/lib/FileCache.ts:231](https://github.com/ayapapa/file-cache-js/blob/afe3d9a08ab47a09aa08c9d5efdf0744af5ddc5d/src/lib/FileCache.ts#L231)
 
 Get the `cache value` corresponding to the `cache key`.
 
@@ -111,7 +111,7 @@ the `set` operation (or `undefined` if no `cache key' exists for the given 'cach
 
 > **getAll**(`options?`): `Promise`\<`Record`\<`string`, `unknown`\>\>
 
-Defined in: [src/lib/FileCache.ts:247](https://github.com/ayapapa/file-cache-js/blob/a633827b6cfd26cfc40c086fec1d5ba625f673fd/src/lib/FileCache.ts#L247)
+Defined in: [src/lib/FileCache.ts:247](https://github.com/ayapapa/file-cache-js/blob/afe3d9a08ab47a09aa08c9d5efdf0744af5ddc5d/src/lib/FileCache.ts#L247)
 
 Get all `cache key`s and their corresponding `cache value`s. 
 Expired cache entries are listed with a value of `undefined`.
@@ -150,7 +150,7 @@ A promise that resolves to the retrieved `cache key`s and `cache value`s (in the
 
 > **getConfig**(): `Required`\<[`Config`](../interfaces/Config.md)\>
 
-Defined in: [src/lib/FileCache.ts:282](https://github.com/ayapapa/file-cache-js/blob/a633827b6cfd26cfc40c086fec1d5ba625f673fd/src/lib/FileCache.ts#L282)
+Defined in: [src/lib/FileCache.ts:282](https://github.com/ayapapa/file-cache-js/blob/afe3d9a08ab47a09aa08c9d5efdf0744af5ddc5d/src/lib/FileCache.ts#L282)
 
 Get the current configurations.
 
@@ -164,9 +164,9 @@ Copy of the current configurations.
 
 ### has()
 
-> **has**(`key`): `boolean`
+> **has**(`key`): `Promise`\<`boolean`\>
 
-Defined in: [src/lib/FileCache.ts:291](https://github.com/ayapapa/file-cache-js/blob/a633827b6cfd26cfc40c086fec1d5ba625f673fd/src/lib/FileCache.ts#L291)
+Defined in: [src/lib/FileCache.ts:293](https://github.com/ayapapa/file-cache-js/blob/afe3d9a08ab47a09aa08c9d5efdf0744af5ddc5d/src/lib/FileCache.ts#L293)
 
 Check for the existence of a cache entry corresponding to `key`.
 
@@ -180,9 +180,17 @@ Cache key.
 
 #### Returns
 
-`boolean`
+`Promise`\<`boolean`\>
 
 `true` if the cache exists.
+
+#### Throws
+
+[InvalidCache](InvalidCache.md)    If cache contents is not valid Json or, has not mandatory propaties.
+
+#### Throws
+
+[FileCacheError](FileCacheError.md)  If invalid `cache key', file IO error, or lock error.
 
 ***
 
@@ -190,7 +198,7 @@ Cache key.
 
 > **purge**(`options?`): `Promise`\<`Record`\<`string`, `unknown`\> \| `undefined`\>
 
-Defined in: [src/lib/FileCache.ts:307](https://github.com/ayapapa/file-cache-js/blob/a633827b6cfd26cfc40c086fec1d5ba625f673fd/src/lib/FileCache.ts#L307)
+Defined in: [src/lib/FileCache.ts:307](https://github.com/ayapapa/file-cache-js/blob/afe3d9a08ab47a09aa08c9d5efdf0744af5ddc5d/src/lib/FileCache.ts#L307)
 
 Perform a mass removal of the cash.
 
@@ -233,7 +241,7 @@ An object containing the keys that failed to be deleted and the reasons for the 
 
 > **remove**(`key`, `options?`): `Promise`\<`void`\>
 
-Defined in: [src/lib/FileCache.ts:364](https://github.com/ayapapa/file-cache-js/blob/a633827b6cfd26cfc40c086fec1d5ba625f673fd/src/lib/FileCache.ts#L364)
+Defined in: [src/lib/FileCache.ts:364](https://github.com/ayapapa/file-cache-js/blob/afe3d9a08ab47a09aa08c9d5efdf0744af5ddc5d/src/lib/FileCache.ts#L364)
 
 Remove the `cache file` corresponding to a given `cache key`. 
 If the `cache file` is considered invalid, it is deleted according to the `removeInvalid` 
@@ -275,7 +283,7 @@ If `true`, the `cache file` will be removed, even if it contains invalid data.
 
 > **set**\<`T`\>(`key`, `value`, `options?`): `Promise`\<`void`\>
 
-Defined in: [src/lib/FileCache.ts:387](https://github.com/ayapapa/file-cache-js/blob/a633827b6cfd26cfc40c086fec1d5ba625f673fd/src/lib/FileCache.ts#L387)
+Defined in: [src/lib/FileCache.ts:387](https://github.com/ayapapa/file-cache-js/blob/afe3d9a08ab47a09aa08c9d5efdf0744af5ddc5d/src/lib/FileCache.ts#L387)
 
 Store `cache key' and `cache value` ​​in a `cache file`. 
 If a `cache file` with the same 'cache key' already exists, it will be overwritten.

@@ -287,11 +287,11 @@ export class FileCache {
    * Check for the existence of a cache entry corresponding to `key`.
    * @param key Cache key.
    * @returns `true` if the cache exists. 
+   * @throws  {@link InvalidCache}    If cache contents is not valid Json or, has not mandatory propaties. 
+   * @throws  {@link FileCacheError}  If invalid `cache key', file IO error, or lock error.
    */
-  public has(key: string): boolean {
-    REQUIRE(typeof key === 'string' && key.length > 0, "Invalid `cache key`.", 
-      FileCacheError, null, { code: 'ERR_INVALID_PARAM', key });
-    return fs.existsSync(this.#getFilePath(key));
+  public async has(key: string): Promise<boolean> {
+   return (await this.get(key)) !== undefined;
   }
 
   /**
@@ -315,7 +315,7 @@ export class FileCache {
         const throwIfInvalid = options?.throwIfInvalid ?? false;
         await this.#forAllKeys(async (key: string) => {
           try {
-            if (this.has(key)) {
+            if (this.#exists(key)) {
               if(await operation(key) !== undefined)
                 keyMgr.add(key);
             }
@@ -498,6 +498,11 @@ export class FileCache {
       }
     }
     return await operation();
+  }
+
+  /** @internal Check whether a file corresponding to the key exists.*/
+  #exists(key: string): boolean {
+    return fs.existsSync(this.#getFilePath(key));
   }
 
   /** @internal Processing for all keys. */
@@ -751,18 +756,18 @@ export class FileCache {
    * @param data  Cached data (a "cache value" and an expiration time).
    * @throws  {@link FileCacheError}  If invalid `cache key', or file IO error.
    */
-  async #set<T>(key: string, value: T,/*data: Data,*/ options?: { ttlMs?: number, lock?: boolean, expiresAt?: number }): Promise<void> {
+  async #set<T>(key: string, value: T, options?: { ttlMs?: number, lock?: boolean, expiresAt?: number }): Promise<void> {
     REQUIRE(typeof key === 'string' && key.length > 0, "Invalid `cache key`.", 
       FileCacheError, { code: 'ERR_INVALID_PARAM', key });
 
     await this.#execute(key, async () => {
-      //this.#logger.trace(Date.now(), `No.${(options as any).NO}`, 'lock acquired in set()');
       await this.#access(key, () => {
         const path = this.#getFilePath(key);
         const tmp = this.#getFilePath(key) + '.tmp';
         const ttlMs = options?.ttlMs ?? this.#currentConfig.ttlMs;
         const expiresAt = options?.expiresAt ?? (ttlMs > 0 ? Date.now() + ttlMs : 0);
-        fs.writeFileSync(tmp, JSON.stringify({ value, expiresAt, version: FileCache.#version }, null, "  "));
+        const content = JSON.stringify({ value, expiresAt, version: FileCache.#version }, null, "  ");
+        fs.writeFileSync(tmp, content);
         fs.renameSync(tmp, path);
       },
       "Failed to write `cache file`."

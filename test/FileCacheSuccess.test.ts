@@ -196,4 +196,51 @@ describe('FileCache success', () => {
     expect(await cache.get(key)).toBeUndefined();
   })
 
+  // 上位互換テスト
+  it("Upper compatible(expiration).", async () => {
+    const key = 'Upper compatible';
+    const path = getCacheFilePath(key);
+    const value = 1234;
+    const data = {
+      value,
+      expiration: 0,
+    }
+    fs.writeFileSync(path, typeof data === 'string' ? data : JSON.stringify(data, null, '  '));
+    const cache = new FileCache();
+    const res = await cache.get(key);
+    expect(res).toBe(value);
+  });
+
+  it("Upper compatible(expiresAt).", async () => {
+    const key = 'Upper compatible';
+    const path = getCacheFilePath(key);
+    const value = "Hello!";
+    const data = {
+      value,
+      expiresAt: 0,
+    }
+    fs.writeFileSync(path, typeof data === 'string' ? data : JSON.stringify(data, null, '  '));
+    const cache = new FileCache();
+    const res = await cache.get(key);
+    expect(res).toBe(value);
+  });
+
+  it("Upper compatible(expiresAt).", async () => {
+    const key = "toreaezuKey_9999_{\"interval\":\"1h\",\"range\":\"5d\"}";
+    const cache = new FileCache();
+    await cache.set(key, 'test');
+    const res = await cache.get<string>(key);
+    expect(res).toBeDefined();
+  });
+
+  it("cache.has().", async () => {
+    const key = "has_test_09876";
+    const cache = new FileCache();
+    expect(await cache.has(key)).toBeFalsy();
+    await cache.set(key, 'test');
+    expect(await cache.has(key)).toBeTruthy();
+    await cache.remove(key);
+    expect(await cache.has(key)).toBeFalsy();
+  });
+
 });

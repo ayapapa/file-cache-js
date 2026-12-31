@@ -6,7 +6,7 @@
 
 # Class: FileCacheError
 
-Defined in: [src/lib/FileCache.ts:791](https://github.com/ayapapa/file-cache-js/blob/a633827b6cfd26cfc40c086fec1d5ba625f673fd/src/lib/FileCache.ts#L791)
+Defined in: [src/lib/FileCache.ts:796](https://github.com/ayapapa/file-cache-js/blob/afe3d9a08ab47a09aa08c9d5efdf0744af5ddc5d/src/lib/FileCache.ts#L796)
 
 File cache error.
 
@@ -24,7 +24,7 @@ File cache error.
 
 > **new FileCacheError**(`msg`, `param?`): `FileCacheError`
 
-Defined in: [src/lib/FileCache.ts:804](https://github.com/ayapapa/file-cache-js/blob/a633827b6cfd26cfc40c086fec1d5ba625f673fd/src/lib/FileCache.ts#L804)
+Defined in: [src/lib/FileCache.ts:809](https://github.com/ayapapa/file-cache-js/blob/afe3d9a08ab47a09aa08c9d5efdf0744af5ddc5d/src/lib/FileCache.ts#L809)
 
 Constructor.
 
@@ -72,7 +72,7 @@ Cache key..
 
 > `readonly` `optional` **cause?**: `unknown`
 
-Defined in: [src/lib/FileCache.ts:792](https://github.com/ayapapa/file-cache-js/blob/a633827b6cfd26cfc40c086fec1d5ba625f673fd/src/lib/FileCache.ts#L792)
+Defined in: [src/lib/FileCache.ts:797](https://github.com/ayapapa/file-cache-js/blob/afe3d9a08ab47a09aa08c9d5efdf0744af5ddc5d/src/lib/FileCache.ts#L797)
 
 #### Overrides
 
@@ -84,7 +84,7 @@ Defined in: [src/lib/FileCache.ts:792](https://github.com/ayapapa/file-cache-js/
 
 > `readonly` **code**: [`ErrorCode`](../type-aliases/ErrorCode.md) = `'ERR_FILECACHE'`
 
-Defined in: [src/lib/FileCache.ts:793](https://github.com/ayapapa/file-cache-js/blob/a633827b6cfd26cfc40c086fec1d5ba625f673fd/src/lib/FileCache.ts#L793)
+Defined in: [src/lib/FileCache.ts:798](https://github.com/ayapapa/file-cache-js/blob/afe3d9a08ab47a09aa08c9d5efdf0744af5ddc5d/src/lib/FileCache.ts#L798)
 
 ***
 
@@ -92,7 +92,7 @@ Defined in: [src/lib/FileCache.ts:793](https://github.com/ayapapa/file-cache-js/
 
 > `readonly` `optional` **key?**: `string`
 
-Defined in: [src/lib/FileCache.ts:794](https://github.com/ayapapa/file-cache-js/blob/a633827b6cfd26cfc40c086fec1d5ba625f673fd/src/lib/FileCache.ts#L794)
+Defined in: [src/lib/FileCache.ts:799](https://github.com/ayapapa/file-cache-js/blob/afe3d9a08ab47a09aa08c9d5efdf0744af5ddc5d/src/lib/FileCache.ts#L799)
 
 ***
 

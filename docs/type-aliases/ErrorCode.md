@@ -8,6 +8,6 @@
 
 > **ErrorCode** = `"ERR_FILECACHE"` \| `"ERR_INVALID_PARAM"` \| `"ERR_LOCK_FAILED"` \| `"ERR_IO_FAILED"` \| `"ERR_CACHEDIR_CREATION_FAILED"`
 
-Defined in: [src/lib/FileCache.ts:786](https://github.com/ayapapa/file-cache-js/blob/a633827b6cfd26cfc40c086fec1d5ba625f673fd/src/lib/FileCache.ts#L786)
+Defined in: [src/lib/FileCache.ts:791](https://github.com/ayapapa/file-cache-js/blob/afe3d9a08ab47a09aa08c9d5efdf0744af5ddc5d/src/lib/FileCache.ts#L791)
 
 Error code definition.
