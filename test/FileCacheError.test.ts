@@ -531,12 +531,13 @@ describe('FileCache', () => {
     expect(Object.keys(all).length).toBe(0);
   });
 
+  // パージを止めないと、別のERRORの可能性がある！！
   it("get->FileLock.withLock: unexpected error.", async () => {
     const key = 'get->FileLock.withLock: unexpected error';
     const spy = vi.spyOn(FileLock, 'withLock').mockImplementation(() => {
       throw "###ERROR###";
     })
-    const cache = new FileCache();
+    const cache = new FileCache({ purgeProbability: 0 });
     try {
       await cache.get(key);
     }
@@ -558,7 +559,7 @@ describe('FileCache', () => {
   it("remove: not found cache file.", async () => {
     const key = 'remove: not found cache file';
     const cache = new FileCache();
-    expect(await cache.remove(key)).toBeUndefined();;
+    expect(await cache.remove(key)).toBeUndefined();
   });
 
 });
